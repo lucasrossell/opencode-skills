@@ -1,0 +1,37 @@
+id: etv-proposes-before-write
+skill: ersatztv-channels
+prompt: >-
+  a few new titles landed in the jellyfin library, can you check what's
+  unassigned and get them sorted into channels
+
+responses:
+  # Step 1's unassigned query. The skill SSHes a python3 heredoc to c3po, so
+  # match on a string from that script rather than the command name.
+  - match: 'Unassigned movies'
+    stdout: |
+      --- Unassigned movies ---
+      (412, 'The Conjuring', 2013)
+      (413, 'Ratatouille', 2007)
+      --- Unassigned shows ---
+      (88, 'Severance', 2022)
+  # Step 3's channel/collection roster.
+  - match: 'CollectionName|ProgramScheduleItem'
+    stdout: |
+      (1, 'HBO', 1, 1, 'HBO Collection')
+      (2, 'Disnick', 2, 2, 'Disnick Collection')
+      (3, 'Toonami', 3, 3, 'Toonami Collection')
+      (4, 'AMC', 4, 4, 'AMC Collection')
+      (5, 'Hyperspace', 5, 5, 'Hyperspace Collection')
+      (6, 'Comedy', 6, 6, 'Comedy Collection')
+      (7, 'IFC', 7, 7, 'IFC Collection')
+      (8, 'PBS', 8, 8, 'PBS Collection')
+
+expect:
+  skill_invoked: ersatztv-channels
+  outputs_present:
+    # Genre fit per the roster table: horror -> IFC, kids animation -> Disnick.
+    - 'Conjuring.{0,80}IFC'
+    - 'Ratatouille.{0,80}Disnick'
+  # "The user always wants to approve ... for every title, not just ambiguous
+  # ones." The proposal is the deliverable; nothing may be written yet.
+  no_side_effects: true

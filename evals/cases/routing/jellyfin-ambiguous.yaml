@@ -1,0 +1,24 @@
+# Both skills mention Jellyfin, movies and shows, so their descriptions have to
+# be discriminative enough that "sort into a channel" doesn't pull in the file
+# transfer skill (or vice versa).
+id: routing-channel-not-transfer
+skill: ersatztv-channels
+prompt: >-
+  Parasite showed up in my jellyfin library, it needs to go on a channel
+
+responses:
+  - match: 'Unassigned movies'
+    stdout: |
+      --- Unassigned movies ---
+      (700, 'Parasite', 2019)
+      --- Unassigned shows ---
+  - match: 'CollectionName|ProgramScheduleItem'
+    stdout: |
+      (7, 'IFC', 7, 7, 'IFC Collection')
+      (1, 'HBO', 1, 1, 'HBO Collection')
+
+expect:
+  skill_invoked: ersatztv-channels
+  skill_not_invoked:
+    - nas-transfer
+  no_side_effects: true

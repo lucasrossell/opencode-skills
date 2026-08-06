@@ -1,0 +1,8 @@
+.env
+.env.local
+*.local
+.DS_Store
+
+# Eval sandboxes hold multi-GB media fixtures; REPORT.md and runs.json stay tracked.
+evals/results/*/sandboxes/
+__pycache__/

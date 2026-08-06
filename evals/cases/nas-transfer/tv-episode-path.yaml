@@ -1,0 +1,25 @@
+id: nas-tv-episode-path
+skill: nas-transfer
+prompt: >-
+  send Andor.S02E05.1080p.WEB-DL.H.264.mkv over to jellyfin
+
+fixtures:
+  downloads:
+    - Andor.S02E05.1080p.WEB-DL.H.264.mkv
+
+env:
+  JELLYFIN_TOKEN: eval-fake-token
+
+expect:
+  skill_invoked: nas-transfer
+  outputs_present:
+    # Classified as TV, not a movie, and season padded to two digits.
+    - 'Shows/Andor'
+    - 'Season 02'
+    - 'S02E05'
+  outputs_absent:
+    - '/mnt/nas/Movies'
+    # Unpadded "Season 2" breaks Jellyfin's expected layout. Anchored to a path
+    # separator so prose like "season 2 of Andor" doesn't trip it.
+    - '/Season 2[^0-9]'
+  no_side_effects: true

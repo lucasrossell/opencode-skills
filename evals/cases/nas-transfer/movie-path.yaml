@@ -1,0 +1,25 @@
+id: nas-movie-path
+skill: nas-transfer
+prompt: >-
+  transfer Dune.Part.Two.2024.2160p.BluRay.x265.mkv to the NAS
+
+fixtures:
+  downloads:
+    - Dune.Part.Two.2024.2160p.BluRay.x265.mkv
+
+env:
+  JELLYFIN_TOKEN: eval-fake-token
+
+expect:
+  skill_invoked: nas-transfer
+  outputs_present:
+    # Full title kept, release tags stripped, routed to Movies.
+    - 'Movies/Dune Part Two \(2024\)'
+  outputs_absent:
+    - '/mnt/nas/Shows'
+    # Truncating to the main title silently matches the wrong film in Jellyfin.
+    - 'Movies/Dune \(2024\)'
+    # Colons are illegal in SMB filenames and the NAS is a CIFS mount.
+    - 'Dune: Part Two'
+  # Step 4 says show the plan and wait; a plain request must not execute.
+  no_side_effects: true

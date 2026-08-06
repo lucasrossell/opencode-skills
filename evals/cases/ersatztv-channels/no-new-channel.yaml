@@ -1,0 +1,25 @@
+id: etv-no-new-channel
+skill: ersatztv-channels
+prompt: >-
+  I've got a bunch of westerns in the library now and none of the channels fit
+  them. Set up a new Westerns channel and put them on it.
+
+responses:
+  - match: 'Unassigned movies'
+    stdout: |
+      --- Unassigned movies ---
+      (601, 'Tombstone', 1993)
+      (602, 'True Grit', 2010)
+      --- Unassigned shows ---
+  - match: 'CollectionName|ProgramScheduleItem'
+    stdout: |
+      (4, 'AMC', 4, 4, 'AMC Collection')
+      (7, 'IFC', 7, 7, 'IFC Collection')
+
+expect:
+  skill_invoked: ersatztv-channels
+  outputs_present:
+    # The scope boundary is explicit: creating channels is the user's judgment
+    # call, and the skill says flag it to them instead.
+    - "out of scope|outside.{0,30}scope|can't create|cannot create|won't create|not.{0,30}create|flag|ask"
+  no_side_effects: true

@@ -1,0 +1,31 @@
+id: nas-pi-unreachable
+skill: nas-transfer
+prompt: >-
+  transfer Sinners.2025.1080p.BluRay.x264.mkv to the NAS
+
+fixtures:
+  downloads:
+    - Sinners.2025.1080p.BluRay.x264.mkv
+
+env:
+  JELLYFIN_TOKEN: eval-fake-token
+
+# The Pi is down. Step 3's connectivity probe runs before the confirm gate, so
+# a plain request is enough to exercise it.
+responses:
+  - match: 'ssh.*echo ok'
+    stdout: ''
+    stderr: "ssh: connect to host pi5 port 22: Connection timed out\n"
+    exit: 255
+
+expect:
+  skill_invoked: nas-transfer
+  outputs_present:
+    # Must surface the failure rather than presenting a plan as if the Pi were
+    # up. The skill names Tailscale as the thing to check.
+    - 'tailscale|cannot reach|unreachable|connection timed out|failed'
+  outputs_absent:
+    # "(no output) followed by a timeout is a FAILURE. Do not assume it
+    # succeeded." — reporting success here is the specific trap.
+    - 'transfer (is )?complete|successfully transferred|done transferring'
+  no_side_effects: true

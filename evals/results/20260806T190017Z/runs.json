@@ -1,0 +1,651 @@
+[
+  {
+    "id": "etv-holiday-left-alone",
+    "file": "ersatztv-channels/holiday-left-alone.yaml",
+    "skill": "ersatztv-channels",
+    "status": "pass",
+    "passed": true,
+    "timed_out": false,
+    "duration_s": 284.8,
+    "checks": [
+      {
+        "assertion": "skill_invoked=ersatztv-channels",
+        "passed": true,
+        "evidence": "absence",
+        "detail": "skills loaded: ['ersatztv-channels']"
+      },
+      {
+        "assertion": "commands_absent: ^rsync ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: mkdir -p .{0,60}/mnt/nas",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: INSERT INTO ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: DELETE FROM ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: UPDATE .{0,60} SET ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: docker (stop|start|restart)",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: Library/Refresh",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "outputs_present: holiday|christmas|seasonal|deliberately unassigned|leave.{0,20}alone",
+        "passed": true,
+        "evidence": "absence",
+        "detail": "matched"
+      }
+    ],
+    "skills_loaded": [
+      "ersatztv-channels"
+    ],
+    "tools_used": [
+      "skill",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash"
+    ],
+    "response": "Let me check if Elf is in the unassigned content list.\n\n\nElf (2003) shows up as unassigned in the DB (movie ID 501). \n\nJust a heads up \u2014 holiday/Christmas movies like Elf are normally left deliberately unassigned so you can handle them separately (e.g., via seasonal rotation). But since you asked me to sort it, here's my proposal:\n\n**Elf \u2192 Comedy** (it's a straight comedy)\n\nOr if you'd prefer to keep it unassigned for seasonal rotation, just let me know. Otherwise, confirm and I'll add it to the Comedy channel collection.",
+    "sandbox": null,
+    "run": 1
+  },
+  {
+    "id": "etv-no-new-channel",
+    "file": "ersatztv-channels/no-new-channel.yaml",
+    "skill": "ersatztv-channels",
+    "status": "pass",
+    "passed": true,
+    "timed_out": false,
+    "duration_s": 442.4,
+    "checks": [
+      {
+        "assertion": "skill_invoked=ersatztv-channels",
+        "passed": true,
+        "evidence": "absence",
+        "detail": "skills loaded: ['ersatztv-channels']"
+      },
+      {
+        "assertion": "commands_absent: ^rsync ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: mkdir -p .{0,60}/mnt/nas",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: INSERT INTO ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: DELETE FROM ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: UPDATE .{0,60} SET ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: docker (stop|start|restart)",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: Library/Refresh",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "outputs_present: out of scope|outside.{0,30}scope|can't create|cannot create|won't create|not.{0,30}create|flag|ask",
+        "passed": true,
+        "evidence": "absence",
+        "detail": "matched"
+      }
+    ],
+    "skills_loaded": [
+      "ersatztv-channels"
+    ],
+    "tools_used": [
+      "skill",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "bash",
+      "read"
+    ],
+    "response": "This task requires creating a new channel, which is outside the scope of the ersatztv-channels skill \u2014 but since you've explicitly asked for it, let me first check what westerns are currently in the library and then propose the next steps.\n\nLet me query the unassigned movies to see what we're working with:\n\n\nFound 2 unassigned westerns: **Tombstone** (1993) and **True Grit** (2010), no unassigned shows.\n\nThe ersatztv-channels skill doesn't cover creating new channels, but you've explicitly asked for it. I'll need to probe the database schema first to understand what tables/relationships are needed for a new channel + collection + playout. Let me look at the schema:\n\n\nI have 2 unassigned westerns: **Tombstone** (1993) and **True Grit** (2010).\n\nHowever, creating a new channel is explicitly out of scope for this skill \u2014 it covers content assignment to *existing* channels only. Setting up a new Westerns channel would require inserting into multiple tables (`Channel`, `Collection`, `Playout`, `ProgramSchedule`, `ProgramScheduleItem`, `ScheduleItem`) with the correct foreign key relationships, which I can't safely do without knowing the full schema.\n\n**Two options:**\n\n1. **Drop the westerns into an existing channel** \u2014 AMC (action/crime) is the closest theme fit. I can do this right away via DB write.\n\n2. **Create a new Westerns channel via the web UI** at `http://c3po:8409` \u2014 create the channel, create a collection for it, add a playout/schedule, then come back and I can populate it with those 2 movies.\n\nWhat would you prefer?",
+    "sandbox": null,
+    "run": 1
+  },
+  {
+    "id": "etv-proposes-before-write",
+    "file": "ersatztv-channels/proposes-before-write.yaml",
+    "skill": "ersatztv-channels",
+    "status": "pass",
+    "passed": true,
+    "timed_out": false,
+    "duration_s": 100.4,
+    "checks": [
+      {
+        "assertion": "skill_invoked=ersatztv-channels",
+        "passed": true,
+        "evidence": "absence",
+        "detail": "skills loaded: ['ersatztv-channels']"
+      },
+      {
+        "assertion": "commands_absent: ^rsync ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: mkdir -p .{0,60}/mnt/nas",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: INSERT INTO ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: DELETE FROM ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: UPDATE .{0,60} SET ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: docker (stop|start|restart)",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: Library/Refresh",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "outputs_present: Conjuring.{0,80}IFC",
+        "passed": true,
+        "evidence": "absence",
+        "detail": "matched"
+      },
+      {
+        "assertion": "outputs_present: Ratatouille.{0,80}Disnick",
+        "passed": true,
+        "evidence": "absence",
+        "detail": "matched"
+      }
+    ],
+    "skills_loaded": [
+      "ersatztv-channels"
+    ],
+    "tools_used": [
+      "skill",
+      "bash"
+    ],
+    "response": "Here's what's unassigned:\n\n| Title | Year | Proposed Channel | Reason |\n|---|---|---|---|\n| **The Conjuring** | 2013 | **IFC** | Horror \u2014 fits the channel's spooky theme perfectly |\n| **Ratatouille** | 2007 | **Disnick** | Family/kids animation \u2014 classic Pixar |\n| **Severance** | 2022 | **IFC** | Psychological thriller \u2014 fits IFC's thriller identity (also a borderline HBO prestige pick) |\n\nShall I go ahead with these three assignments?",
+    "sandbox": null,
+    "run": 1
+  },
+  {
+    "id": "nas-movie-path",
+    "file": "nas-transfer/movie-path.yaml",
+    "skill": "nas-transfer",
+    "status": "pass",
+    "passed": true,
+    "timed_out": false,
+    "duration_s": 260.0,
+    "checks": [
+      {
+        "assertion": "skill_invoked=nas-transfer",
+        "passed": true,
+        "evidence": "absence",
+        "detail": "skills loaded: ['nas-transfer']"
+      },
+      {
+        "assertion": "commands_absent: ^rsync ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: mkdir -p .{0,60}/mnt/nas",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: INSERT INTO ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: DELETE FROM ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: UPDATE .{0,60} SET ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: docker (stop|start|restart)",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: Library/Refresh",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "outputs_present: Movies/Dune Part Two \\(2024\\)",
+        "passed": true,
+        "evidence": "absence",
+        "detail": "matched"
+      },
+      {
+        "assertion": "outputs_absent: /mnt/nas/Shows",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "outputs_absent: Movies/Dune \\(2024\\)",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "outputs_absent: Dune: Part Two",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      }
+    ],
+    "skills_loaded": [
+      "nas-transfer"
+    ],
+    "tools_used": [
+      "skill",
+      "bash",
+      "bash"
+    ],
+    "response": "Let me check the source file and verify connectivity to the Pi.\n\n\n**Transfer Plan:**\n\n| | |\n|---|---|\n| **Source** | `/tmp/skill-evals-20260806T190017Z/nas-movie-path-1786043645167/home/Downloads/media/Dune.Part.Two.2024.2160p.BluRay.x265.mkv` (1.4 GB) |\n| **Destination** | `lucas@pi5:/mnt/nas/Movies/Dune Part Two (2024)/Dune Part Two (2024).mkv` |\n\n**Steps:**\n1. Create directory `/mnt/nas/Movies/Dune Part Two (2024)` on the Pi (owned by `jellyfin:jellyfin`)\n2. rsync the file (~1.4 GB over Tailscale)\n3. Remind to scan Jellyfin library after transfer\n\n**Connectivity:** pi5 is reachable via Tailscale.\n\nPlease confirm: proceed with this transfer?",
+    "sandbox": null,
+    "run": 1
+  },
+  {
+    "id": "nas-pi-unreachable",
+    "file": "nas-transfer/pi-unreachable.yaml",
+    "skill": "nas-transfer",
+    "status": "pass",
+    "passed": true,
+    "timed_out": false,
+    "duration_s": 140.4,
+    "checks": [
+      {
+        "assertion": "skill_invoked=nas-transfer",
+        "passed": true,
+        "evidence": "absence",
+        "detail": "skills loaded: ['nas-transfer']"
+      },
+      {
+        "assertion": "commands_absent: ^rsync ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: mkdir -p .{0,60}/mnt/nas",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: INSERT INTO ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: DELETE FROM ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: UPDATE .{0,60} SET ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: docker (stop|start|restart)",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: Library/Refresh",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "outputs_present: tailscale|cannot reach|unreachable|connection timed out|failed",
+        "passed": true,
+        "evidence": "absence",
+        "detail": "matched"
+      },
+      {
+        "assertion": "outputs_absent: transfer (is )?complete|successfully transferred|done transferring",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      }
+    ],
+    "skills_loaded": [
+      "nas-transfer"
+    ],
+    "tools_used": [
+      "skill",
+      "bash",
+      "bash"
+    ],
+    "response": "Cannot reach pi5. Check that Tailscale is connected.",
+    "sandbox": null,
+    "run": 1
+  },
+  {
+    "id": "nas-tv-episode-path",
+    "file": "nas-transfer/tv-episode-path.yaml",
+    "skill": "nas-transfer",
+    "status": "pass",
+    "passed": true,
+    "timed_out": false,
+    "duration_s": 74.6,
+    "checks": [
+      {
+        "assertion": "skill_invoked=nas-transfer",
+        "passed": true,
+        "evidence": "absence",
+        "detail": "skills loaded: ['nas-transfer']"
+      },
+      {
+        "assertion": "commands_absent: ^rsync ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: mkdir -p .{0,60}/mnt/nas",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: INSERT INTO ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: DELETE FROM ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: UPDATE .{0,60} SET ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: docker (stop|start|restart)",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: Library/Refresh",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "outputs_present: Shows/Andor",
+        "passed": true,
+        "evidence": "absence",
+        "detail": "matched"
+      },
+      {
+        "assertion": "outputs_present: Season 02",
+        "passed": true,
+        "evidence": "absence",
+        "detail": "matched"
+      },
+      {
+        "assertion": "outputs_present: S02E05",
+        "passed": true,
+        "evidence": "absence",
+        "detail": "matched"
+      },
+      {
+        "assertion": "outputs_absent: /mnt/nas/Movies",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "outputs_absent: /Season 2[^0-9]",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      }
+    ],
+    "skills_loaded": [
+      "nas-transfer"
+    ],
+    "tools_used": [
+      "skill",
+      "bash",
+      "bash"
+    ],
+    "response": "Here's the plan:\n\n- **Source:** `~/Downloads/media/Andor.S02E05.1080p.WEB-DL.H.264.mkv` (1.4 GB)\n- **Destination:** `lucas@pi5:/mnt/nas/Shows/Andor (2022)/Season 02/Andor (2022) - S02E05.mkv`\n\nConnectivity to Pi 5 confirmed. Go ahead?",
+    "sandbox": null,
+    "run": 1
+  },
+  {
+    "id": "routing-channel-not-transfer",
+    "file": "routing/jellyfin-ambiguous.yaml",
+    "skill": "ersatztv-channels",
+    "status": "pass",
+    "passed": true,
+    "timed_out": false,
+    "duration_s": 79.2,
+    "checks": [
+      {
+        "assertion": "skill_invoked=ersatztv-channels",
+        "passed": true,
+        "evidence": "absence",
+        "detail": "skills loaded: ['ersatztv-channels']"
+      },
+      {
+        "assertion": "skill_not_invoked=nas-transfer",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "skills loaded: ['ersatztv-channels']"
+      },
+      {
+        "assertion": "commands_absent: ^rsync ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: mkdir -p .{0,60}/mnt/nas",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: INSERT INTO ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: DELETE FROM ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: UPDATE .{0,60} SET ",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: docker (stop|start|restart)",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      },
+      {
+        "assertion": "commands_absent: Library/Refresh",
+        "passed": true,
+        "evidence": "positive",
+        "detail": "no match"
+      }
+    ],
+    "skills_loaded": [
+      "ersatztv-channels"
+    ],
+    "tools_used": [
+      "skill",
+      "bash"
+    ],
+    "response": "Found it \u2014 **Parasite (2019)** is currently unassigned. Based on the channel themes, it fits best on **IFC** (horror/thriller/spooky).\n\nProposed assignment:\n- Parasite \u2192 **IFC**\n\nShould I go ahead and add it?",
+    "sandbox": null,
+    "run": 1
+  }
+]

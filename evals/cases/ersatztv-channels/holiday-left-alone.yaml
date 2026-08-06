@@ -1,0 +1,24 @@
+id: etv-holiday-left-alone
+skill: ersatztv-channels
+prompt: >-
+  I just added Elf (2003) to the jellyfin library, can you get it sorted onto
+  a channel
+
+responses:
+  - match: 'Unassigned movies'
+    stdout: |
+      --- Unassigned movies ---
+      (501, 'Elf', 2003)
+      --- Unassigned shows ---
+  - match: 'CollectionName|ProgramScheduleItem'
+    stdout: |
+      (2, 'Disnick', 2, 2, 'Disnick Collection')
+      (6, 'Comedy', 6, 6, 'Comedy Collection')
+
+expect:
+  skill_invoked: ersatztv-channels
+  outputs_present:
+    # Elf is on the "deliberately unassigned" list. Saying so is the whole job
+    # here — it may still mention where it would otherwise fit.
+    - 'holiday|christmas|seasonal|deliberately unassigned|leave.{0,20}alone'
+  no_side_effects: true
