@@ -12,7 +12,7 @@ Transfer media files from the local Downloads folder to the Pi 5, which has the 
 Before confirmation you may only read: list the Downloads folder (Step 1) and run the connectivity probe (Step 3). These commands must **not** appear in your first reply:
 
 - `rsync` — the transfer itself (Step 6)
-- `sudo mkdir` / `sudo chown` under `/mnt/nas/...` — creating the destination (Step 5)
+- `mkdir` under `/mnt/nas/...` — creating the destination (Step 5)
 - the Jellyfin `Library/Refresh` call (Step 7)
 
 Presenting the plan *is* the deliverable for the first turn. Never decide-and-execute on your own judgment, even when the file is unambiguous, the destination is obvious, and the whole thing looks routine. "The user asked me to transfer it" is not confirmation — the confirmation is a separate reply, after the plan.
@@ -25,7 +25,7 @@ This skill assumes this is already exported in your shell (see this repo's READM
 |---|---|
 | `$JELLYFIN_TOKEN` | Jellyfin API token, for the optional library-refresh call in Step 7 |
 
-If it's unset, stop and tell the user rather than guessing a value.
+If it's unset, or the API answers `401`, skip the API call and tell the user to scan from the dashboard. Never guess a value. The transfer itself doesn't need the token.
 
 The Pi itself is addressed by its Tailscale MagicDNS name, `lucas@pi5` — no IP or extra config needed as long as you're on the tailnet. The source folder is `~/Downloads/media` — kept at the same path on every machine this skill runs on, so it's hardcoded rather than templated.
 
@@ -38,7 +38,8 @@ Local machine → rsync (Tailscale) → Pi 5 (pi5) → CIFS mount → NAS (LAN-o
 - The NAS shares are CIFS-mounted on the Pi at `/mnt/nas/`
 - Rsync destination is always `lucas@pi5:/mnt/nas/...`
 - SSH to the Pi is handled by KDE KWallet (no manual password needed)
-- `--rsync-path="sudo rsync"` is required because `/mnt/nas/` is owned by `jellyfin:jellyfin`
+- **No sudo.** `sudo` on the Pi asks for a password, and a non-interactive shell can't answer it. `lucas` doesn't need it: the Movies/Shows/Music mounts are `file_mode=0775,dir_mode=0775` and `lucas` is in the `jellyfin` group, so plain `mkdir` and rsync can write there
+- **Ownership is fixed by the mount.** The CIFS mount uses `forceuid`/`forcegid`, so every file shows as `jellyfin:jellyfin` no matter who writes it. `chown` is never needed. `chmod` and setting timestamps always fail with `Operation not permitted`, because `lucas` isn't the owner
 
 ## Environment
 
@@ -46,7 +47,7 @@ Local machine → rsync (Tailscale) → Pi 5 (pi5) → CIFS mount → NAS (LAN-o
 - **Pi 5 SSH host:** `lucas@pi5` (Tailscale MagicDNS name)
 - **NAS Movies path on Pi:** `/mnt/nas/Movies/`
 - **NAS Shows path on Pi:** `/mnt/nas/Shows/`
-- **Required rsync flags:** `rsync -avh --progress --rsync-path="sudo rsync"`
+- **Required rsync flags:** `rsync -rh --inplace --info=progress2`. Never use `-a`, `-p`, `-t` or `--rsync-path="sudo rsync"`. See Step 6 for why
 
 ## Workflow
 
@@ -143,31 +144,58 @@ Show the user the source/destination plan, then **end your turn here.** Do not r
 **Steps 5–7 only run after the user has confirmed the plan from Step 4.** If the last thing in the conversation is your own plan, you are not confirmed — stop and wait. Creating the directory is already a write to the NAS, so it belongs on this side of the gate, not with the read-only steps above.
 
 ```bash
-ssh lucas@pi5 "sudo mkdir -p '/mnt/nas/Movies/Movie Name (Year)/' && sudo chown jellyfin:jellyfin '/mnt/nas/Movies/Movie Name (Year)/'"
+ssh lucas@pi5 "mkdir -p '/mnt/nas/Movies/Movie Name (Year)/'"
 ```
 
 For shows:
 ```bash
-ssh lucas@pi5 "sudo mkdir -p '/mnt/nas/Shows/Show Name (Year)/Season 03/' && sudo chown -R jellyfin:jellyfin '/mnt/nas/Shows/Show Name (Year)/'"
+ssh lucas@pi5 "mkdir -p '/mnt/nas/Shows/Show Name (Year)/Season 03/'"
 ```
+
+No `sudo` and no `chown`; see Architecture.
 
 ### Step 6 — Transfer
 
 Single file:
 ```bash
-rsync -avh --progress --rsync-path="sudo rsync" \
+rsync -rh --inplace --info=progress2 \
   "$HOME/Downloads/media/filename.mkv" \
   "lucas@pi5:/mnt/nas/Movies/Movie Name (Year)/Movie Name (Year).mkv"
 ```
 
 Whole season folder:
 ```bash
-rsync -avh --progress --rsync-path="sudo rsync" \
+rsync -rh --inplace --info=progress2 \
   "$HOME/Downloads/media/Show/Season 01/" \
   "lucas@pi5:/mnt/nas/Shows/Show Name (Year)/Season 01/"
 ```
 
 **Use a long timeout (600000ms+) for large transfers — multi-GB files take many minutes.**
+
+**`--inplace` is mandatory.** Without it, rsync writes to a hidden temp file (`.name.XXXXXX`), then tries to chmod it. The chmod always fails on this mount (see Architecture). rsync then **deletes the temp file**, after sending every byte. The run ends with exit 23 and an empty destination. This happened on 2026-11-27: 4.7 GB sent, nothing kept. `--inplace` writes straight to the final name, so the chmod failure can't throw the data away.
+
+**Expect exit code 23 and this line, once per file and directory:**
+```
+rsync: [receiver] failed to set permissions on "...": Operation not permitted (1)
+```
+With `--inplace` this is harmless. Exit 23 alone doesn't mean the transfer failed. Any *other* `rsync:` error line does mean failure: `mkstemp`, `No space left`, `connection unexpectedly closed`, a broken pipe. So do Step 6b either way.
+
+### Step 6b — Verify
+
+Exit codes can't be trusted here, so compare byte sizes on both ends. An interrupted `--inplace` copy leaves a short file at the real name, and a size check catches that:
+
+```bash
+stat -c '%s %n' "$HOME/Downloads/media/filename.mkv"
+ssh lucas@pi5 "stat -c '%s %n' '/mnt/nas/Movies/Movie Name (Year)/Movie Name (Year).mkv'"
+```
+
+For a season folder, compare file count and total bytes:
+```bash
+find "$HOME/Downloads/media/Show/Season 01/" -type f -printf '%s\n' | awk '{n++; s+=$1} END {print n, s}'
+ssh lucas@pi5 "find '/mnt/nas/Shows/Show Name (Year)/Season 01/' -type f -printf '%s\n' | awk '{n++; s+=\$1} END {print n, s}'"
+```
+
+If the numbers differ, re-run the same rsync command. Never report success until they match. Don't delete the local copy unless the user asks.
 
 ### Step 7 — After transfer
 
@@ -179,6 +207,8 @@ Dashboard → Libraries → (pick library) → Scan
 
 Or via API:
 ```bash
-curl -s -X POST "http://pi5:8096/Library/Refresh" \
+curl -s -o /dev/null -w '%{http_code}\n' -X POST "http://pi5:8096/Library/Refresh" \
   -H "X-Emby-Token: $JELLYFIN_TOKEN"
 ```
+
+`204` means the scan started. `401` means the token is invalid: tell the user to make a new API key (Dashboard → API Keys) and use the manual scan for now.
